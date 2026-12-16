@@ -187,7 +187,7 @@ TWRP_INCLUDE_LOGCAT := true
 
 TW_LOAD_VENDOR_BOOT_MODULES := true
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
-TW_LOAD_VENDOR_MODULES := "mt6358-accdet.ko xiaomi_touch.ko lct_tp.ko nt36528_spi.ko ft8057m_spi.ko icnl9916_spi.ko"
+# TW_LOAD_VENDOR_MODULES := "mt6358-accdet.ko xiaomi_touch.ko lct_tp.ko nt36528_spi.ko ft8057m_spi.ko icnl9916_spi.ko"
 
 # Development build identifier
 TW_DEVICE_VERSION := dew-dev
