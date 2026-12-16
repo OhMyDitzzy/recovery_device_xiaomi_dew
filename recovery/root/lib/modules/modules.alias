@@ -272,6 +272,8 @@ alias of:N*T*Csouthchip,sc89601s lc_sc8960x_charger
 alias of:N*T*Csouthchip,sc89601sC* lc_sc8960x_charger
 alias of:N*T*Csouthchip,sc89619d lc_sc8960x_charger
 alias of:N*T*Csouthchip,sc89619dC* lc_sc8960x_charger
+alias of:N*T*Cchipone-tddi icnl9916_spi
+alias of:N*T*Cchipone-tddiC* icnl9916_spi
 alias of:N*T*Cmediatek,pbm mtk_pbm
 alias of:N*T*Cmediatek,pbmC* mtk_pbm
 alias of:N*T*Cmediatek,mt6370-adc mt6370_adc
@@ -1178,6 +1180,8 @@ alias of:N*T*Carm,sec-rng sec_rng
 alias of:N*T*Carm,sec-rngC* sec_rng
 alias of:N*T*Cdsi_panel_p15a,lcm dsi_panel_p15a_42_02_0a_dsc_vdo
 alias of:N*T*Cdsi_panel_p15a,lcmC* dsi_panel_p15a_42_02_0a_dsc_vdo
+alias of:N*T*Cfocaltech,fts ft8057m_spi
+alias of:N*T*Cfocaltech,ftsC* ft8057m_spi
 alias of:N*T*Cdsi_panel_p15a,lcm dsi_panel_p15a_null_dsc_vdo
 alias of:N*T*Cdsi_panel_p15a,lcmC* dsi_panel_p15a_null_dsc_vdo
 alias platform:musb-hdrc musb_hdrc
