@@ -1,5 +1,13 @@
 # TWRP Device Tree For Redmi 15C 4G/Poco C85 4G (dew)
 
+Initial configuration port from the Redmi 14C tree. The build target is
+`twrp_dew-eng`, with the tree placed at `device/xiaomi/dew`.
+Recovery is configured for `vendor_boot`.
+
+This tree still needs matching dew kernel/DTB, modules, and vendor services
+before a build or boot test. Current progress and device evidence are recorded
+in [the bring-up notes](docs/dew-bringup.md).
+
 ```
 #
 # Copyright (C) 2025 The Android Open Source Project

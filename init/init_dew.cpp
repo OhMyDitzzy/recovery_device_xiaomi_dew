@@ -1,20 +1,18 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <fcntl.h>
-#include <unistd.h>
+#include <string>
 #include <android-base/properties.h>
 #include <android-base/logging.h>
-#include <sys/resource.h>
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
 
 using android::base::GetProperty;
 
+namespace {
+
 void property_override(const std::string& name, const std::string& value)
 {
     size_t valuelen = value.size();
 
-    prop_info* pi = (prop_info*) __system_property_find(name.c_str());
+    prop_info* pi = const_cast<prop_info*>(__system_property_find(name.c_str()));
     if (pi != nullptr) {
         __system_property_update(pi, value.c_str(), valuelen);
     }
@@ -50,22 +48,15 @@ void model_property_override(const std::string& device, const std::string& model
     property_override("ro.product.system_ext.model", model);
 }
 
+}  // namespace
+
 void vendor_load_properties() {
     const std::string sku = GetProperty("ro.boot.product.hardware.sku", "");
 
-    if (sku == "c3na") {
-        model_property_override("pond", "Redmi 14C");
-    } else if (sku == "c3ncn") {
-        model_property_override("pond", "Redmi 14C");
-    } else if (sku == "c3nl") {
-        model_property_override("pond", "Redmi 14C");
-    } else if (sku == "c3nn") {
-        model_property_override("lake", "Redmi 14C");
-    } else if (sku == "c3npg") {
-        model_property_override("lake", "Poco C75");
-    } else if (sku == "c3yn") {
-        model_property_override("pond", "Redmi A3 Pro");
-    } else {
-        model_property_override("lake", "Redmi 14C");
-    }
+    // p15ae is the Redmi 15C SKU verified on the reference device.
+    // Keep the configured model for other SKUs until their mapping is verified.
+    const std::string model = sku == "p15ae"
+            ? "Redmi 15C"
+            : GetProperty("ro.product.model", "Redmi 15C / POCO C85");
+    model_property_override("dew", model);
 }
