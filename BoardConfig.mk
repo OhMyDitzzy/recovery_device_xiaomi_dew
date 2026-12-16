@@ -82,7 +82,6 @@ BOARD_DTBOIMG_PARTITION_SIZE := 8388608
 # Dynamic Partition
 BOARD_SUPER_PARTITION_SIZE := 9663676416
 BOARD_SUPER_PARTITION_GROUPS := main
-# Maximum group size reported by lpdump on dew.
 BOARD_MAIN_SIZE := 9653190656
 BOARD_MAIN_PARTITION_LIST := system system_ext product vendor mi_ext system_dlkm vendor_dlkm odm_dlkm
 
@@ -189,5 +188,5 @@ TW_LOAD_VENDOR_BOOT_MODULES := true
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 # TW_LOAD_VENDOR_MODULES := "mt6358-accdet.ko xiaomi_touch.ko lct_tp.ko nt36528_spi.ko ft8057m_spi.ko icnl9916_spi.ko"
 
-# Development build identifier
+# Recovery version
 TW_DEVICE_VERSION := dew-dev

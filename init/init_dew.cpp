@@ -53,8 +53,7 @@ void model_property_override(const std::string& device, const std::string& model
 void vendor_load_properties() {
     const std::string sku = GetProperty("ro.boot.product.hardware.sku", "");
 
-    // p15ae is the Redmi 15C SKU verified on the reference device.
-    // Keep the configured model for other SKUs until their mapping is verified.
+    // Use the configured model for SKUs without an explicit model mapping.
     const std::string model = sku == "p15ae"
             ? "Redmi 15C"
             : GetProperty("ro.product.model", "Redmi 15C / POCO C85");
