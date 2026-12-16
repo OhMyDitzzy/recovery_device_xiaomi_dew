@@ -40,6 +40,12 @@ The captured headers report version 4, 4096-byte vendor boot pages,
 no ramdisk; `init_boot_a` has the generic ramdisk. The installed vendor boot
 has platform and recovery ramdisk fragments (types 1 and 2).
 
+`prebuilt/dtb.img`, updated in commit `21bb8d3`, is byte-for-byte identical
+to the DTB extracted from that installed `vendor_boot_a` (147602 bytes,
+SHA-256 `be0f049a55a52689feac66cc84f3904fc66526a6dc067975a129c1a6eddbf4f2`).
+This establishes its source; compatibility with a new recovery image still
+requires a boot test.
+
 | Partition | Size in bytes |
 | --- | ---: |
 | `boot_a`, `boot_b` | 67108864 each |
@@ -62,6 +68,31 @@ directly at `/mi_ext`. Android app overlays and stock legacy raw-partition
 aliases are omitted. The first-stage fstab retains the vendor EROFS/ext4
 fallback pairs. Raw A/B entries use `slotselect`, not a fixed slot.
 
+## Kernel handling for vendor_boot
+
+Recovery uses the kernel from the existing `boot` image. The `vendor_boot`
+image contains ramdisks and the DTB, without embedding a separate kernel.
+`TARGET_NO_KERNEL := true` skips building or copying a kernel; the inherited
+`TARGET_PREBUILT_KERNEL` reference to a nonexistent file has been removed.
+
+The following TeamWin `android-12.1` sources were checked:
+
+- `TeamWin/android_build`, revision
+  `1b692e2248609f50a27c48cce53b7445cecdcfc5`: `core/board_config.mk` keeps
+  recovery resources and vendor boot enabled, and `core/Makefile` defines
+  the vendor boot recipe without a kernel dependency.
+- `TeamWin/android_vendor_twrp`, revision
+  `664ac3aa7a569d28d902734c741a629a59bab32d`: `build/tasks/kernel.mk` skips
+  kernel build/prebuilt checks when `TARGET_NO_KERNEL` is true.
+
+A GNU Make dry run using the relevant upstream rule sections and the complete
+upstream kernel task file passed with this BoardConfig. Host tools and unrelated
+build helpers were stubbed. The kernel target was empty, recovery and vendor
+boot stayed enabled, and the image recipe had no kernel input. A control run
+with `TARGET_NO_KERNEL=false` triggered the upstream kernel configuration error.
+This checks those rules in isolation; a complete Android/TWRP build and boot
+test are still pending.
+
 ## Validation for the initial port
 
 - Clang C++17 syntax check with `-Wall -Wextra -Werror`, using AOSP Android 12
@@ -75,11 +106,9 @@ fallback pairs. Raw A/B entries use `slotselect`, not a fixed slot.
 
 ## Remaining work
 
-- Supply a verified dew kernel and DTB. `prebuilt/kernel` is absent and
-  `prebuilt/dtb.img` is still inherited from the donor tree.
 - Replace the inherited kernel 5.10 modules and panel/touch firmware with
   matching dew files. The installed OrangeFox modules also need compatibility
-  checks against the selected kernel.
+  checks against the kernel in the existing `boot` image.
 - Migrate the inherited Keymaster 4.1 / HIDL Gatekeeper recovery services and
   blobs. The running vendor instead provides Beanpod KeyMint 3.0 and AIDL
   Gatekeeper; changing service names alone is insufficient.
