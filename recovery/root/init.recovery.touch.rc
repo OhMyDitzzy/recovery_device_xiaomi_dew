@@ -1,0 +1,7 @@
+on boot
+    insmod /lib/modules/mt6358-accdet.ko
+    insmod /lib/modules/xiaomi_touch.ko
+    insmod /lib/modules/lct_tp.ko
+    insmod /lib/modules/nt36528_spi.ko
+    insmod /lib/modules/ft8057m_spi.ko
+    insmod /lib/modules/icnl9916_spi.ko
