@@ -10,3 +10,14 @@ on property:twrp.modules.loaded=true
 on boot
     start boot-hal-1-2
     start health-hal-2-1
+    start load-touch-modules
+
+
+
+
+service load-touch-modules /system/bin/modprobe --all=/lib/modules/modules.load.touch --dirname=/lib/modules
+    class core
+    user root
+    group root
+    oneshot
+    seclabel u:r:recovery:s0
