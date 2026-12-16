@@ -21,6 +21,26 @@ Read-only inspection on December 16, 2026:
 The init library maps the observed `p15ae` SKU to Redmi 15C. Unverified SKUs
 keep the configured product model; no POCO-specific SKU mapping is assumed.
 
+## Recovery build API
+
+The workflow uses TWRP `twrp-12.1`, whose platform SDK is 32.
+`PRODUCT_SHIPPING_API_LEVEL` is set to 32 for this recovery build. The observed
+stock product first API level remains 35, as recorded above.
+
+With this source branch, leaving the recovery shipping API at 35 fails during
+`dumpvars`: the build defaults `BOARD_SYSTEMSDK_VERSIONS` to platform SDK 32
+and requires every SystemSDK version to be at least the product shipping API.
+The branch's supported SystemSDK versions also stop at 32. This adjustment
+resolves that configuration check; it does not establish compatibility with
+Android 16 vendor services or data decryption.
+
+A GNU Make check using the SDK rule sections and math helpers from
+`TeamWin/android_build` revision `1b692e2248609f50a27c48cce53b7445cecdcfc5`
+reproduced the reported failure with shipping API 35 and passed with 32.
+Forcing SystemSDK 35 was also rejected by the supported-version guard.
+This checks those rules in isolation; full `dumpvars` and an image build are
+still pending.
+
 ## Image and partition observations
 
 `boot_a`, `vendor_boot_a`, `init_boot_a`, and `dtbo_a` were copied into

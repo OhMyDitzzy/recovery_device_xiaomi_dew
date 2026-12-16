@@ -59,8 +59,9 @@ AB_OTA_POSTINSTALL_CONFIG += \
     FILESYSTEM_TYPE_system=ext4 \
     POSTINSTALL_OPTIONAL_system=true
 
-# API
-PRODUCT_SHIPPING_API_LEVEL := 35
+# Recovery build compatibility with the Android 12.1 / SDK 32 source branch.
+# The device's stock first API level is 35 (see docs/dew-bringup.md).
+PRODUCT_SHIPPING_API_LEVEL := 32
 
 # Boot control HAL
 PRODUCT_PACKAGES += \
