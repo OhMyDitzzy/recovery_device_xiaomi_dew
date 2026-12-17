@@ -18,18 +18,20 @@ on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
 # dew ships AIDL KeyMint 3.0 + AIDL Gatekeeper (beanpod), not lake's HIDL
 # keymaster@4.1 / gatekeeper@1.0. TWRP's FBE decryption goes through
 # keystore2 -> AIDL KeyMint, so these are the services that must be running.
-# Kept non-disabled with class early_hal, matching dew's own init rc, so they
-# come up with the HAL class; the property triggers below are a safety net.
+# Marked disabled and started explicitly from on boot + property triggers
+# below (TWRP recovery never calls class_start early_hal/hal).
 service vendor.keymint-beanpod /vendor/bin/hw/android.hardware.security.keymint@3.0-service.beanpod
     class early_hal
-    user nobody
-    group nobody
+    user root
+    group root
+    disabled
     seclabel u:r:recovery:s0
 
 service vendor.gatekeeper /vendor/bin/hw/android.hardware.gatekeeper-service.beanpod
     class hal
     user system
     group system
+    disabled
     seclabel u:r:recovery:s0
 
 on property:crypto.ready=1
@@ -68,6 +70,8 @@ on property:twrp.modules.loaded=true
     start vendor.vibrator-default
 
 on boot
+    start vendor.keymint-beanpod
+    start vendor.gatekeeper
     start boot-hal-1-2
     start health-hal-2-1
 #    start load-touch-modules
