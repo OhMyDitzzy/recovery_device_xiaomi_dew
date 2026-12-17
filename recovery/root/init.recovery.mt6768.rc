@@ -1,3 +1,4 @@
+import /init.microtrust.rc
 import /init.vibrator.rc
 import /init.recovery.touch.rc
 on init
