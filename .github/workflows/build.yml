@@ -20,6 +20,14 @@ jobs:
           sudo apt-get clean
           sudo docker system prune -af || true
 
+      - name: Cleanup
+        uses: rokibhasansagar/slimhub_actions@main
+
+      - name: Set Swap Space
+        uses: pierotofy/set-swap-space@master
+        with:
+          swap-size-gb: 30
+
       - name: Install Dependencies
         run: |
           sudo apt-get update
