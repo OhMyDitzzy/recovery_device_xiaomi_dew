@@ -2,8 +2,20 @@ import /init.microtrust.rc
 import /init.vibrator.rc
 import /init.recovery.touch.rc
 
+# Early boot logger: writes dmesg/recovery.log/pstore to the unencrypted
+# persist partition under /twrp_logs. Runs in the background from on init
+# so logs are kept even when TWRP crashes before showing its UI.
+service twrp-persist-log /system/bin/sh /system/bin/twrp_persist_log.sh
+    class core
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    disabled
+    oneshot
+
 on init
     export LD_LIBRARY_PATH /system/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64/hw
+    start twrp-persist-log
 
 on late-fs
     # Wait for keymaster
@@ -75,7 +87,7 @@ on boot
     start boot-hal-1-2
     start health-hal-2-1
 #    start load-touch-modules
-    exec u:r:recovery:s0 root root -- /system/bin/sh -c "sleep 2; dmesg > /persist/twrp_boot_dmesg.log 2>&1; cat /proc/kallsyms > /persist/twrp_kallsyms.log 2>&1; cat /proc/bus/input/devices > /persist/twrp_input_devices.log 2>&1"
+
 
 
 
