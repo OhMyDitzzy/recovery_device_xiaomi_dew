@@ -104,7 +104,7 @@ TARGET_USERIMAGES_USE_EROFS := true
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 
 # System as root
-BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
+# BOARD_BUILD_SYSTEM_ROOT_IMAGE is obsolete/removed in Android 16.
 
 # Init
 TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):libinit_dew
