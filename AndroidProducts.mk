@@ -9,6 +9,6 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/twrp_dew.mk
 
 COMMON_LUNCH_CHOICES := \
-    twrp_dew-trunk_staging-user \
-    twrp_dew-trunk_staging-userdebug \
-    twrp_dew-trunk_staging-eng
+    twrp_dew-bp2a-user \
+    twrp_dew-bp2a-userdebug \
+    twrp_dew-bp2a-eng

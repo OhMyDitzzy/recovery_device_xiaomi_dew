@@ -61,7 +61,7 @@ jobs:
         run: |
           cd /tmp/twrp
           source build/envsetup.sh
-          lunch twrp_dew trunk_staging eng
+          lunch twrp_dew bp2a eng
           mka vendorbootimage || mka recoveryimage || mka bootimage
 
       - name: Show Build Output
