@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p /tmp/twrp
           cd /tmp/twrp
-          repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
+          repo init --depth=1 -u https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git -b twrp-16.0
           repo sync -c --no-clone-bundle --no-tags -j2
 
       - name: Copy Device Tree
