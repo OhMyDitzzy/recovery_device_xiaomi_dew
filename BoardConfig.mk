@@ -120,6 +120,9 @@ TARGET_NO_RECOVERY := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE :=
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
+# Build recovery as a separate vendor ramdisk fragment (type RECOVERY) so the
+# bootloader can load it when entering recovery mode.
+BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
 BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT :=
 
 # Crypto
