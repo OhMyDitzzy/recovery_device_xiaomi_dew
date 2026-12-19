@@ -57,7 +57,7 @@ jobs:
         run: |
           rm -f /tmp/twrp/device/xiaomi/dew/vendorsetup.sh || true
 
-            - name: Build Recovery
+      - name: Build Recovery
         run: |
           cd /tmp/twrp
           source build/envsetup.sh
