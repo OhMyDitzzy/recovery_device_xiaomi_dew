@@ -57,11 +57,11 @@ jobs:
         run: |
           rm -f /tmp/twrp/device/xiaomi/dew/vendorsetup.sh || true
 
-      - name: Build Recovery
+            - name: Build Recovery
         run: |
           cd /tmp/twrp
           source build/envsetup.sh
-          lunch twrp_dew-eng
+          lunch twrp_dew trunk_staging eng
           mka vendorbootimage || mka recoveryimage || mka bootimage
 
       - name: Show Build Output
