@@ -29,7 +29,6 @@ cc_library_shared {
     header_libs: ["device_kernel_headers"],
 
     shared_libs: [
-        "libbase",
         "liblog",
         "libhidlbase",
         "libhardware",

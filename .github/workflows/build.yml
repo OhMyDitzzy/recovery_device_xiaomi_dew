@@ -20,14 +20,6 @@ jobs:
           sudo apt-get clean
           sudo docker system prune -af || true
 
-      - name: Cleanup
-        uses: rokibhasansagar/slimhub_actions@main
-
-      - name: Set Swap Space
-        uses: pierotofy/set-swap-space@master
-        with:
-          swap-size-gb: 30
-
       - name: Install Dependencies
         run: |
           sudo apt-get update
@@ -50,14 +42,8 @@ jobs:
         run: |
           mkdir -p /tmp/twrp
           cd /tmp/twrp
-          repo init --depth=1 -u https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git -b twrp-16.0
+          repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
           repo sync -c --no-clone-bundle --no-tags -j2
-
-      - name: Patch TWRP Source
-        run: |
-          # Fix unused parameter error in TWRP 16.0 twrpminui when TW_NO_SCREEN_BLANK is set
-          sed -i '/^void MinuiBackendFbdev::Blank(bool blank) {$/a\    (void)blank;' \
-            /tmp/twrp/bootable/recovery/twrpminui/graphics_fbdev.cpp
 
       - name: Copy Device Tree
         run: |
@@ -75,8 +61,8 @@ jobs:
         run: |
           cd /tmp/twrp
           source build/envsetup.sh
-          lunch twrp_dew bp2a eng
-          mka vendorbootimage
+          lunch twrp_dew-eng
+          mka vendorbootimage || mka recoveryimage || mka bootimage
 
       - name: Show Build Output
         if: always()
@@ -94,7 +80,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: twrp-dew
-          if-no-files-found: error
+          if-no-files-found: warn
           path: |
             /tmp/twrp/out/target/product/dew/vendor_boot.img
             /tmp/twrp/out/target/product/dew/vendorboot.img

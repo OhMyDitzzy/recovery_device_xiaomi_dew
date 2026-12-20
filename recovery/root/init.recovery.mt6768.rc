@@ -1,77 +1,13 @@
-import /init.microtrust.rc
 import /init.vibrator.rc
 import /init.recovery.touch.rc
-
 on init
     export LD_LIBRARY_PATH /system/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64/hw
 
-on late-fs
-    # Wait for keymaster
-    exec_start wait_for_keymaster
-
-    # Mount RW partitions which need run fsck
-    mount_all /first_stage_ramdisk/fstab.mt6768 --late
-
-on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
-    install_keyring
-
-# dew ships AIDL KeyMint 3.0 + AIDL Gatekeeper (beanpod), not lake's HIDL
-# keymaster@4.1 / gatekeeper@1.0. TWRP's FBE decryption goes through
-# keystore2 -> AIDL KeyMint, so these are the services that must be running.
-# Marked disabled and started explicitly from on boot + property triggers
-# below (TWRP recovery never calls class_start early_hal/hal).
-service vendor.keymint-beanpod /vendor/bin/hw/android.hardware.security.keymint@3.0-service.beanpod
-    class early_hal
-    user root
-    group root
-    disabled
-    seclabel u:r:recovery:s0
-
-service vendor.gatekeeper /vendor/bin/hw/android.hardware.gatekeeper-service.beanpod
-    class hal
-    user system
-    group system
-    disabled
-    seclabel u:r:recovery:s0
-
-on property:crypto.ready=1
-    start vendor.keymint-beanpod
-
-on property:servicemanager.ready=true
-    start vendor.keymint-beanpod
-    start vendor.gatekeeper
-
-on property:hwservicemanager.ready=true
-    start vendor.keymint-beanpod
-    start vendor.gatekeeper
-
-on property:ro.crypto.state=unsupported
-    stop teei_daemon
-    stop vendor.keymint-beanpod
-    stop vendor.gatekeeper
-
-on property:ro.crypto.state=unencrypted
-    stop teei_daemon
-    stop vendor.keymint-beanpod
-    stop vendor.gatekeeper
-
-on property:twrp.decrypt.done=true
-    stop teei_daemon
-    stop vendor.keymint-beanpod
-    stop vendor.gatekeeper
-
-on property:crypto.ready=0
-    stop teei_daemon
-    stop vendor.keymint-beanpod
-    stop vendor.gatekeeper
-
 # Vibrator service
-on property:twrp.modules.loaded=true
+on property:twrp.modules.loaded=true 
     start vendor.vibrator-default
 
 on boot
-    start vendor.keymint-beanpod
-    start vendor.gatekeeper
     start boot-hal-1-2
     start health-hal-2-1
 #    start load-touch-modules
