@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p /tmp/twrp
           cd /tmp/twrp
-          repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
+          repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-14.1
           repo sync -c --no-clone-bundle --no-tags -j2
 
       - name: Copy Device Tree
@@ -60,9 +60,13 @@ jobs:
       - name: Build Recovery
         run: |
           cd /tmp/twrp
+          # The minimal manifest removes asuite, but envsetup still lists its completion.
+          if [ ! -f tools/asuite/asuite.sh ]; then
+            sed -i '\|^[[:space:]]*tools/asuite/asuite\.sh[[:space:]]*$|d' build/make/envsetup.sh
+          fi
           source build/envsetup.sh
-          lunch twrp_dew-eng
-          mka vendorbootimage || mka recoveryimage || mka bootimage
+          lunch twrp_dew-ap2a-eng
+          mka vendorbootimage
 
       - name: Show Build Output
         if: always()
