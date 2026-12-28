@@ -33,6 +33,17 @@ service vendor.gatekeeper /vendor/bin/hw/android.hardware.gatekeeper-service.bea
     disabled
     seclabel u:r:recovery:s0
 
+# TWRP 12.1's credential check requests IGatekeeper over HIDL. Let
+# hwservicemanager start the bundled Beanpod adapter only on demand.
+service vendor.gatekeeper-hidl /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+    interface android.hardware.gatekeeper@1.0::IGatekeeper default
+    class hal
+    user system
+    group system
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
 on property:crypto.ready=1
     start vendor.keymint-beanpod
 
@@ -45,21 +56,25 @@ on property:hwservicemanager.ready=true
     start vendor.gatekeeper
 
 on property:ro.crypto.state=unsupported
+    stop vendor.gatekeeper-hidl
     stop teei_daemon
     stop vendor.keymint-beanpod
     stop vendor.gatekeeper
 
 on property:ro.crypto.state=unencrypted
+    stop vendor.gatekeeper-hidl
     stop teei_daemon
     stop vendor.keymint-beanpod
     stop vendor.gatekeeper
 
 on property:twrp.decrypt.done=true
+    stop vendor.gatekeeper-hidl
     stop teei_daemon
     stop vendor.keymint-beanpod
     stop vendor.gatekeeper
 
 on property:crypto.ready=0
+    stop vendor.gatekeeper-hidl
     stop teei_daemon
     stop vendor.keymint-beanpod
     stop vendor.gatekeeper
