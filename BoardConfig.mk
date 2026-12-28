@@ -10,7 +10,7 @@ ALLOW_MISSING_DEPENDENCIES := true
 
 # Build Hack
 BUILD_BROKEN_DUP_RULES := true
-# Preserve the signed platform .ko files copied into vendor_ramdisk/lib/modules.
+# Preserve the signed stock .ko files copied into both vendor ramdisk fragments.
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 # Architecture

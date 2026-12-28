@@ -21,8 +21,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_ven
 # Dynamic
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Keep Android's first-stage fstab and kernel modules in the platform ramdisk.
-PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,device/xiaomi/dew/prebuilt/vendor_ramdisk,$(TARGET_COPY_OUT_VENDOR_RAMDISK))
+# A bootloader may load every vendor ramdisk fragment during normal boot.
+# Use the same stock first-stage fstab and signed modules in both fragments.
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,device/xiaomi/dew/prebuilt/vendor_ramdisk,$(TARGET_COPY_OUT_VENDOR_RAMDISK)) \
+    $(call find-copy-subdir-files,*,device/xiaomi/dew/prebuilt/vendor_ramdisk,$(TARGET_COPY_OUT_RECOVERY)/root)
 
 # Virtual A/B
 ENABLE_VIRTUAL_AB := true

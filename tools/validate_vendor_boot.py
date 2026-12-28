@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check dew's platform/recovery separation and preserved platform files."""
+"""Check dew's vendor ramdisks and their shared first-stage boot files."""
 
 import argparse
 import gzip
@@ -42,6 +42,39 @@ def read_cpio(blob):
     return files
 
 
+def validate_first_stage_fstab(files):
+    name = 'first_stage_ramdisk/fstab.mt6768'
+    entries = {}
+    for line in files.get(name, b'').decode().splitlines():
+        fields = line.split()
+        if len(fields) >= 5 and not line.lstrip().startswith('#'):
+            entries[fields[0]] = fields
+    # Android creates only the required device nodes before verifying system.
+    # These raw entries request boot_a/b and the chained vbmeta device nodes.
+    for partition in ('boot', 'vbmeta_vendor', 'vbmeta_system'):
+        source = '/dev/block/by-name/' + partition
+        entry = entries.get(source)
+        if (entry is None or entry[2] != 'emmc' or
+                not {'first_stage_mount', 'slotselect'} <= set(entry[4].split(','))):
+            raise ValueError('Missing first-stage raw partition entry - ' + partition)
+
+
+def validate_shared_files(normal, recovery, platform_dir):
+    expected = sorted(path for path in platform_dir.rglob('*') if path.is_file())
+    if not expected:
+        raise ValueError('Platform source directory is empty')
+    for path in expected:
+        name = path.relative_to(platform_dir).as_posix()
+        data = path.read_bytes()
+        if normal.get(name) != data:
+            raise ValueError('Platform file missing or changed - ' + name)
+        if recovery.get(name) != data:
+            raise ValueError('Recovery file missing or conflicts with platform - ' + name)
+    validate_first_stage_fstab(normal)
+    validate_first_stage_fstab(recovery)
+    return len(expected)
+
+
 def validate(image, platform_dir):
     blob = image.read_bytes()
     if blob[:8] != b'VNDRBOOT' or len(blob) != 67108864:
@@ -78,14 +111,8 @@ def validate(image, platform_dir):
             raise ValueError('Recovery payload appears in normal boot ramdisk')
     if 'system/bin/recovery' not in recovery:
         raise ValueError('TWRP binary missing from RECOVERY fragment')
-    expected = [path for path in platform_dir.rglob('*') if path.is_file()]
-    if not expected:
-        raise ValueError('Platform source directory is empty')
-    for path in expected:
-        name = path.relative_to(platform_dir).as_posix()
-        if normal.get(name) != path.read_bytes():
-            raise ValueError('Platform file missing or changed - ' + name)
-    print(f'Valid vendor_boot v4, separate PLATFORM/RECOVERY, {len(expected)} platform files preserved')
+    count = validate_shared_files(normal, recovery, platform_dir)
+    print(f'Valid vendor_boot v4, separate PLATFORM/RECOVERY, {count} stock files shared unchanged')
 
 
 def main():
