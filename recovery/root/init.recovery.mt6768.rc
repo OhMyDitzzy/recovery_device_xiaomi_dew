@@ -15,15 +15,13 @@ on late-fs
 on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
     install_keyring
 
-# dew ships AIDL KeyMint 3.0 + AIDL Gatekeeper (beanpod), not lake's HIDL
-# keymaster@4.1 / gatekeeper@1.0. TWRP's FBE decryption goes through
-# keystore2 -> AIDL KeyMint, so these are the services that must be running.
-# Marked disabled and started explicitly from on boot + property triggers
-# below (TWRP recovery never calls class_start early_hal/hal).
+# Beanpod needs dew's libc++ and libkeymaster_messages. Keep the recovery
+# libraries first for keystore2 and TWRP by overriding only these services.
 service vendor.keymint-beanpod /vendor/bin/hw/android.hardware.security.keymint@3.0-service.beanpod
     class early_hal
     user root
     group root
+    setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64
     disabled
     seclabel u:r:recovery:s0
 
@@ -31,6 +29,7 @@ service vendor.gatekeeper /vendor/bin/hw/android.hardware.gatekeeper-service.bea
     class hal
     user system
     group system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64
     disabled
     seclabel u:r:recovery:s0
 
