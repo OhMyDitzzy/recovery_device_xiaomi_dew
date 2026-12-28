@@ -2,6 +2,7 @@ service vendor.vibrator-default /vendor/bin/hw/android.hardware.vibrator-service
     class hal
     user root
     group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64
     disabled
     seclabel u:r:recovery:s0
 

@@ -79,11 +79,8 @@ on property:crypto.ready=0
     stop vendor.keymint-beanpod
     stop vendor.gatekeeper
 
-# Vibrator service
-on property:twrp.modules.loaded=true
-    start vendor.vibrator-default
-
 on boot
+    start vendor.vibrator-default
     start vendor.keymint-beanpod
     start vendor.gatekeeper
     start boot-hal-1-2
