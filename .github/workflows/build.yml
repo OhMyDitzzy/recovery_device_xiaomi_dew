@@ -64,6 +64,11 @@ jobs:
           lunch twrp_dew-eng
           mka vendorbootimage || mka recoveryimage || mka bootimage
 
+      - name: Validate Vendor Boot Ramdisks
+        run: |
+          python3 /tmp/twrp/device/xiaomi/dew/tools/validate_vendor_boot.py \
+            /tmp/twrp/out/target/product/dew/vendor_boot.img
+
       - name: Show Build Output
         if: always()
         run: |
