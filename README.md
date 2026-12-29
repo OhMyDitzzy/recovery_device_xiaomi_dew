@@ -11,6 +11,11 @@ fragments during normal boot. The stock first-stage fstab preserves the raw
 partition entries needed to create the boot and vbmeta device nodes before
 Android mounts system. TWRP's own mount list stays in `system/etc/recovery.fstab`.
 
+CPU temperature uses the stock `thermal_monitor` module and its required
+vendor_dlkm modules from OS3.0.301.0.WBNIDXM, loaded during recovery's early-fs
+event. The sensor is selected by its `mtktscpu` type and exposed through
+`/dev/twrp-cpu-temp` before TWRP starts. Shared platform files remain unchanged.
+
 Validate a built image with Python 3 and lz4 available.
 
 ```sh
